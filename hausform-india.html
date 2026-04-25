@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>KitchenCraft India — Bespoke Modern Kitchens</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  /* ── Reset & Base ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: #FDFAF6;
+    color: #2D2A26;
+    overflow-x: hidden;
+  }
+  img { max-width: 100%; display: block; }
+  a { text-decoration: none; color: inherit; }
+  button { cursor: pointer; font-family: 'Outfit', sans-serif; }
+
+  /* ── CSS Variables ── */
+  :root {
+    --saffron: #E8821A;
+    --saffron-deep: #C46A0A;
+    --saffron-light: #FDF0E0;
+    --teak: #5C3D1E;
+    --teak-light: #8B6340;
+    --cream: #FDFAF6;
+    --warm-white: #F7F2EB;
+    --charcoal: #2D2A26;
+    --stone: #6B6560;
+    --border: #E8E0D5;
+    --shadow: 0 4px 24px rgba(92, 61, 30, 0.10);
+    --shadow-lg: 0 12px 48px rgba(92, 61, 30, 0.15);
+  }
+
+  /* ── Scrollbar ── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--cream); }
+  ::-webkit-scrollbar-thumb { background: var(--saffron); border-radius: 2px; }
+  ::selection { background: rgba(232,130,26,0.2); }
+
+  /* ── Utility ── */
+  .serif { font-family: 'Cormorant Garamond', serif; }
+  .tag {
+    font-size: 0.68rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--saffron);
+    font-weight: 600;
+  }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: var(--saffron); color: #fff;
+    padding: 0.85rem 2rem; font-size: 0.82rem;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    font-weight: 500; border: none; border-radius: 2px;
+    transition: background 0.25s, transform 0.2s, box-shadow 0.25s;
+    box-shadow: 0 4px 18px rgba(232,130,26,0.35);
+  }
+  .btn-primary:hover { background: var(--saffron-deep); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(232,130,26,0.4); }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    color: var(--teak); border: 1.5px solid var(--teak);
+    padding: 0.82rem 1.8rem; font-size: 0.82rem;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    font-weight: 500; background: transparent; border-radius: 2px;
+    transition: all 0.25s;
+  }
+  .btn-outline:hover { background: var(--teak); color: #fff; }
+
+  /* ── Reveal animations ── */
+  .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22,1,0.36,1); }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-left { opacity: 0; transform: translateX(-32px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22,1,0.36,1); }
+  .reveal-left.visible { opacity: 1; transform: translateX(0); }
+  .delay-1 { transition-delay: 0.1s; }
+  .delay-2 { transition-delay: 0.2s; }
+  .delay-3 { transition-delay: 0.3s; }
+  .delay-4 { transition-delay: 0.4s; }
+
+  /* ─────────────────────────────────────────
+     NAV
+  ───────────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1.25rem 0;
+    transition: background 0.35s, box-shadow 0.35s, padding 0.35s;
+  }
+  nav.scrolled {
+    background: rgba(253,250,246,0.96);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 1px 0 var(--border);
+    padding: 0.9rem 0;
+  }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    max-width: 1200px; margin: 0 auto; padding: 0 1.5rem;
+  }
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.45rem; font-weight: 700; color: var(--teak);
+    letter-spacing: 0.02em;
+  }
+  .logo span { color: var(--saffron); }
+  .nav-links { display: flex; gap: 2.5rem; align-items: center; }
+  .nav-links a {
+    font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--stone); font-weight: 500;
+    position: relative; transition: color 0.2s;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -3px; left: 0; right: 0;
+    height: 1.5px; background: var(--saffron); transform: scaleX(0);
+    transition: transform 0.25s;
+  }
+  .nav-links a:hover { color: var(--teak); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+  .nav-cta {
+    background: var(--saffron); color: #fff !important;
+    padding: 0.55rem 1.3rem; border-radius: 2px;
+    font-size: 0.78rem !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--saffron-deep) !important; }
+  .nav-cta::after { display: none !important; }
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px;
+    background: none; border: none; padding: 4px; cursor: pointer;
+  }
+  .hamburger span { display: block; width: 24px; height: 2px; background: var(--teak); border-radius: 2px; transition: all 0.3s; }
+  .mobile-menu {
+    display: none; position: fixed; inset: 0; background: var(--cream);
+    z-index: 99; flex-direction: column; align-items: center;
+    justify-content: center; gap: 2.5rem;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a { font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--teak); font-weight: 600; }
+  .mobile-menu a:hover { color: var(--saffron); }
+  .mobile-close { position: absolute; top: 1.5rem; right: 1.5rem; background: none; border: none; font-size: 2rem; color: var(--teak); }
+
+  /* ─────────────────────────────────────────
+     HERO
+  ───────────────────────────────────────── */
+  #hero {
+    min-height: 100vh; position: relative;
+    display: flex; align-items: center;
+    background: linear-gradient(135deg, #2D2118 0%, #3D2A18 40%, #4A3020 100%);
+    overflow: hidden;
+  }
+  .hero-pattern {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 59px, rgba(255,255,255,0.6) 59px, rgba(255,255,255,0.6) 60px),
+      repeating-linear-gradient(90deg, transparent, transparent 59px, rgba(255,255,255,0.6) 59px, rgba(255,255,255,0.6) 60px);
+  }
+  .hero-glow {
+    position: absolute; top: 10%; right: -10%;
+    width: 60vw; height: 70vh;
+    background: radial-gradient(ellipse, rgba(232,130,26,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    position: relative; z-index: 2;
+    max-width: 1200px; margin: 0 auto; padding: 8rem 1.5rem 4rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+  }
+  .hero-text .tag { margin-bottom: 1.25rem; display: block; }
+  .hero-h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    color: #FDF5EC; line-height: 1.07; font-weight: 700;
+    margin-bottom: 1.5rem;
+  }
+  .hero-h1 em { font-style: italic; color: var(--saffron); }
+  .hero-sub {
+    color: #B8A898; font-size: 1.02rem; line-height: 1.75;
+    font-weight: 300; max-width: 440px; margin-bottom: 2.5rem;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 3.5rem;
+    padding-top: 2.5rem; border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem; color: var(--saffron); font-weight: 700; line-height: 1;
+  }
+  .stat-label { font-size: 0.75rem; color: #8A7A6A; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 0.3rem; }
+
+  /* Kitchen illustration SVG area */
+  .hero-visual {
+    position: relative; border-radius: 4px; overflow: hidden;
+    background: linear-gradient(145deg, #1A1208, #2D1F0E);
+    aspect-ratio: 4/3; box-shadow: var(--shadow-lg);
+  }
+  .hero-visual::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to bottom right, rgba(232,130,26,0.08), transparent);
+  }
+  .hero-badge {
+    position: absolute; bottom: 1.5rem; left: 1.5rem;
+    background: rgba(253,250,246,0.95); backdrop-filter: blur(8px);
+    padding: 0.9rem 1.25rem; border-radius: 3px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  }
+  .hero-badge-label { font-size: 0.65rem; color: var(--stone); letter-spacing: 0.15em; text-transform: uppercase; }
+  .hero-badge-value { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; color: var(--teak); font-weight: 700; margin-top: 0.1rem; }
+
+  /* ─────────────────────────────────────────
+     TRUST STRIP
+  ───────────────────────────────────────── */
+  .trust-strip {
+    background: var(--warm-white);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 1.5rem 0;
+  }
+  .trust-inner {
+    max-width: 1200px; margin: 0 auto; padding: 0 1.5rem;
+    display: flex; align-items: center; justify-content: center;
+    gap: 3rem; flex-wrap: wrap;
+  }
+  .trust-item {
+    display: flex; align-items: center; gap: 0.6rem;
+    font-size: 0.8rem; color: var(--stone); font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+  .trust-icon { font-size: 1.1rem; }
+  .trust-divider { width: 1px; height: 1.5rem; background: var(--border); }
+
+  /* ─────────────────────────────────────────
+     PHILOSOPHY
+  ───────────────────────────────────────── */
+  #studio { padding: 7rem 0; background: var(--cream); }
+  .section-header { margin-bottom: 4rem; }
+  .section-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.4rem); color: var(--teak);
+    line-height: 1.15; font-weight: 700; margin-top: 0.75rem;
+  }
+  .section-header h2 em { font-style: italic; color: var(--saffron); }
+  .section-header p { color: var(--stone); font-size: 0.95rem; line-height: 1.75; max-width: 520px; margin-top: 1rem; font-weight: 300; }
+
+  .pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem; }
+  .pillar {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    padding: 2.5rem 2rem; border-radius: 4px;
+    transition: box-shadow 0.3s, transform 0.3s, border-color 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .pillar::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--saffron), var(--saffron-deep));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.35s ease;
+  }
+  .pillar:hover { box-shadow: var(--shadow); transform: translateY(-4px); border-color: rgba(232,130,26,0.3); }
+  .pillar:hover::before { transform: scaleX(1); }
+  .pillar-icon {
+    width: 2.8rem; height: 2.8rem; background: var(--saffron-light);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; margin-bottom: 1.5rem;
+  }
+  .pillar-num { font-family: 'Cormorant Garamond', serif; font-size: 3rem; color: var(--border); font-weight: 700; position: absolute; top: 1rem; right: 1.5rem; line-height: 1; }
+  .pillar h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--teak); font-weight: 700; margin-bottom: 0.75rem; }
+  .pillar p { color: var(--stone); font-size: 0.92rem; line-height: 1.75; font-weight: 300; }
+
+  /* ─────────────────────────────────────────
+     WHY INDIA SECTION
+  ───────────────────────────────────────── */
+  #why {
+    padding: 7rem 0;
+    background: linear-gradient(135deg, #2D2118 0%, #3A2515 100%);
+    position: relative; overflow: hidden;
+  }
+  #why::before {
+    content: ''; position: absolute; inset: 0; opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .why-inner {
+    max-width: 1200px; margin: 0 auto; padding: 0 1.5rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+  }
+  .why-left .tag { color: #E8A84A; }
+  .why-left h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.2rem, 4vw, 3.2rem); color: #FDF5EC; line-height: 1.15; font-weight: 700; margin: 0.75rem 0 1.25rem; }
+  .why-left p { color: #B8A898; font-size: 0.95rem; line-height: 1.8; font-weight: 300; }
+  .why-features { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1.25rem; }
+  .why-feat {
+    display: flex; align-items: flex-start; gap: 1rem;
+    padding: 1.25rem; background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07); border-radius: 3px;
+    transition: background 0.25s;
+  }
+  .why-feat:hover { background: rgba(232,130,26,0.08); }
+  .why-feat-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 0.1rem; }
+  .why-feat h4 { color: #FDF5EC; font-size: 0.9rem; font-weight: 600; margin-bottom: 0.2rem; }
+  .why-feat p { color: #8A7A6A; font-size: 0.83rem; line-height: 1.6; font-weight: 300; }
+  .why-right { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .why-card {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 4px; padding: 2rem 1.5rem; text-align: center;
+    transition: background 0.3s, border-color 0.3s;
+  }
+  .why-card:hover { background: rgba(232,130,26,0.1); border-color: rgba(232,130,26,0.3); }
+  .why-card-num { font-family: 'Cormorant Garamond', serif; font-size: 3rem; color: var(--saffron); font-weight: 700; line-height: 1; }
+  .why-card-label { color: #8A7A6A; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 0.4rem; }
+  .why-card.tall { grid-row: span 2; display: flex; flex-direction: column; justify-content: center; }
+
+  /* ─────────────────────────────────────────
+     GALLERY
+  ───────────────────────────────────────── */
+  #work { padding: 7rem 0; background: var(--warm-white); }
+  .gallery-header {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    flex-wrap: wrap; gap: 1.5rem; margin-bottom: 3rem;
+  }
+  .view-all {
+    font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--stone); border-bottom: 1px solid var(--border);
+    padding-bottom: 0.25rem; display: inline-flex; align-items: center; gap: 0.5rem;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .view-all:hover { color: var(--saffron); border-color: var(--saffron); }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: auto;
+    gap: 1.25rem;
+  }
+  .g-card {
+    position: relative; border-radius: 3px; overflow: hidden;
+    min-height: 320px; cursor: pointer;
+    background: var(--teak);
+  }
+  .g-card:nth-child(1) { grid-column: span 7; grid-row: span 2; min-height: 500px; }
+  .g-card:nth-child(2) { grid-column: span 5; }
+  .g-card:nth-child(3) { grid-column: span 5; }
+  .g-card:nth-child(4) { grid-column: span 12; min-height: 260px; }
+  .g-bg {
+    position: absolute; inset: 0;
+    transition: transform 0.6s cubic-bezier(0.22,1,0.36,1);
+  }
+  .g-card:hover .g-bg { transform: scale(1.04); }
+  .g-bg-1 { background: linear-gradient(135deg, #1A1208 0%, #2D2118 50%, #3A2515 100%); }
+  .g-bg-2 { background: linear-gradient(135deg, #1C1917 0%, #292524 100%); }
+  .g-bg-3 { background: linear-gradient(135deg, #D6C4A8 0%, #C4A882 100%); }
+  .g-bg-4 { background: linear-gradient(135deg, #1A2030 0%, #0F1520 100%); }
+  .g-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(20,12,4,0.85) 0%, rgba(20,12,4,0.1) 60%, transparent 100%);
+    transition: opacity 0.3s;
+  }
+  .g-card:hover .g-overlay { opacity: 0.92; }
+  .g-label {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 2rem 1.75rem; z-index: 2;
+  }
+  .g-tag { font-size: 0.63rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--saffron); margin-bottom: 0.4rem; }
+  .g-title { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: #FDF5EC; font-weight: 700; line-height: 1.15; }
+  .g-desc {
+    color: #B8A898; font-size: 0.83rem; line-height: 1.6; margin-top: 0.5rem;
+    max-height: 0; overflow: hidden; transition: max-height 0.4s ease, opacity 0.4s;
+    opacity: 0;
+  }
+  .g-card:hover .g-desc { max-height: 80px; opacity: 1; }
+  .g-arrow {
+    position: absolute; top: 1.25rem; right: 1.25rem; z-index: 2;
+    width: 2.2rem; height: 2.2rem; background: rgba(255,255,255,0.08);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.5); font-size: 0.9rem;
+    transform: rotate(-45deg); transition: all 0.3s;
+  }
+  .g-card:hover .g-arrow { background: var(--saffron); color: #fff; transform: rotate(0deg); }
+
+  /* SVG kitchen art inside cards */
+  .g-art { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.12; }
+
+  /* ─────────────────────────────────────────
+     PROCESS
+  ───────────────────────────────────────── */
+  #process { padding: 7rem 0; background: var(--cream); }
+  .process-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0; margin-top: 4rem; position: relative; }
+  .process-grid::before {
+    content: ''; position: absolute; top: 2.5rem; left: 0; right: 0; height: 1px;
+    background: var(--border); z-index: 0;
+  }
+  .process-step { padding: 0 1.5rem 0 0; position: relative; z-index: 1; }
+  .step-circle {
+    width: 5rem; height: 5rem; border-radius: 50%;
+    background: var(--cream); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif; font-size: 1.3rem;
+    color: var(--stone); margin-bottom: 1.75rem;
+    transition: background 0.3s, border-color 0.3s, color 0.3s, box-shadow 0.3s;
+  }
+  .process-step:hover .step-circle {
+    background: var(--saffron); border-color: var(--saffron);
+    color: #fff; box-shadow: 0 6px 20px rgba(232,130,26,0.3);
+  }
+  .process-step h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: var(--teak); font-weight: 700; margin-bottom: 0.5rem; }
+  .process-step p { color: var(--stone); font-size: 0.85rem; line-height: 1.7; font-weight: 300; }
+  .step-num-label { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--saffron); margin-bottom: 0.5rem; }
+
+  /* ─────────────────────────────────────────
+     TESTIMONIALS
+  ───────────────────────────────────────── */
+  #testimonials { padding: 7rem 0; background: var(--saffron-light); }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin-top: 3.5rem; }
+  .testi-card {
+    background: #fff; border: 1px solid var(--border); border-radius: 4px;
+    padding: 2.25rem 2rem; transition: box-shadow 0.3s, transform 0.3s;
+  }
+  .testi-card:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
+  .testi-stars { color: var(--saffron); font-size: 1rem; letter-spacing: 0.15em; margin-bottom: 1.25rem; }
+  .testi-quote { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; color: var(--teak); line-height: 1.65; font-style: italic; margin-bottom: 1.5rem; }
+  .testi-author { display: flex; align-items: center; gap: 0.9rem; }
+  .testi-avatar {
+    width: 2.8rem; height: 2.8rem; border-radius: 50%;
+    background: linear-gradient(135deg, var(--saffron), var(--teak));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif; font-size: 1.1rem;
+    color: #fff; font-weight: 700; flex-shrink: 0;
+  }
+  .testi-name { font-size: 0.9rem; font-weight: 600; color: var(--teak); }
+  .testi-city { font-size: 0.75rem; color: var(--stone); margin-top: 0.15rem; }
+
+  /* ─────────────────────────────────────────
+     PRICING
+  ───────────────────────────────────────── */
+  #pricing { padding: 7rem 0; background: var(--warm-white); }
+  .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 3.5rem; }
+  .pricing-card {
+    background: #fff; border: 1px solid var(--border); border-radius: 4px;
+    padding: 2.5rem 2rem; transition: box-shadow 0.3s, transform 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .pricing-card.featured {
+    background: linear-gradient(145deg, #2D2118, #3A2515);
+    border-color: var(--saffron);
+    box-shadow: 0 8px 40px rgba(232,130,26,0.2);
+  }
+  .pricing-badge {
+    position: absolute; top: 1.25rem; right: 1.25rem;
+    background: var(--saffron); color: #fff;
+    font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 0.35rem 0.75rem; border-radius: 2px; font-weight: 600;
+  }
+  .pricing-tier { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--saffron); font-weight: 600; margin-bottom: 0.75rem; }
+  .pricing-name { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .pricing-card:not(.featured) .pricing-name { color: var(--teak); }
+  .pricing-card.featured .pricing-name { color: #FDF5EC; }
+  .pricing-price { font-family: 'Cormorant Garamond', serif; font-size: 2.8rem; font-weight: 700; margin: 1rem 0; line-height: 1; }
+  .pricing-card:not(.featured) .pricing-price { color: var(--charcoal); }
+  .pricing-card.featured .pricing-price { color: var(--saffron); }
+  .pricing-price span { font-size: 1rem; font-family: 'Outfit', sans-serif; font-weight: 400; }
+  .pricing-divider { height: 1px; background: var(--border); margin: 1.5rem 0; }
+  .pricing-card.featured .pricing-divider { background: rgba(255,255,255,0.1); }
+  .pricing-features { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+  .pricing-features li { display: flex; align-items: flex-start; gap: 0.6rem; font-size: 0.88rem; }
+  .pricing-card:not(.featured) .pricing-features li { color: var(--stone); }
+  .pricing-card.featured .pricing-features li { color: #B8A898; }
+  .pricing-features li::before { content: '✓'; color: var(--saffron); font-weight: 700; flex-shrink: 0; margin-top: 0.05rem; }
+  .pricing-btn { margin-top: 2rem; width: 100%; text-align: center; padding: 0.9rem; border-radius: 2px; font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; border: none; transition: all 0.25s; }
+  .pricing-card:not(.featured) .pricing-btn { background: var(--saffron-light); color: var(--saffron-deep); }
+  .pricing-card:not(.featured) .pricing-btn:hover { background: var(--saffron); color: #fff; }
+  .pricing-card.featured .pricing-btn { background: var(--saffron); color: #fff; box-shadow: 0 4px 16px rgba(232,130,26,0.4); }
+  .pricing-card.featured .pricing-btn:hover { background: var(--saffron-deep); }
+
+  /* ─────────────────────────────────────────
+     CONTACT
+  ───────────────────────────────────────── */
+  #contact {
+    padding: 7rem 0 4rem;
+    background: linear-gradient(145deg, #2D2118 0%, #3A2515 100%);
+    position: relative; overflow: hidden;
+  }
+  #contact::before {
+    content: ''; position: absolute; top: -50%; right: -20%;
+    width: 60vw; height: 100vh;
+    background: radial-gradient(ellipse, rgba(232,130,26,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .contact-inner {
+    position: relative; z-index: 1;
+    display: grid; grid-template-columns: 1fr 1.2fr; gap: 5rem;
+  }
+  .contact-left .tag { color: #E8A84A; margin-bottom: 0.75rem; display: block; }
+  .contact-left h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 4vw, 3.2rem); color: #FDF5EC; line-height: 1.15; font-weight: 700; margin-bottom: 1.25rem; }
+  .contact-left p { color: #8A7A6A; font-size: 0.95rem; line-height: 1.8; font-weight: 300; }
+  .contact-info { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1rem; }
+  .contact-info-item { display: flex; align-items: center; gap: 0.85rem; }
+  .contact-info-icon { width: 2.2rem; height: 2.2rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; flex-shrink: 0; }
+  .contact-info-text { font-size: 0.88rem; color: #B8A898; }
+
+  /* Form */
+  .contact-form { display: flex; flex-direction: column; gap: 0; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .field { margin-bottom: 1.75rem; }
+  .field label { display: block; font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: #6A5A4A; margin-bottom: 0.65rem; }
+  .field input, .field select, .field textarea {
+    width: 100%; background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1); border-radius: 2px;
+    color: #FDF5EC; font-family: 'Outfit', sans-serif; font-size: 0.92rem; font-weight: 300;
+    padding: 0.85rem 1rem; outline: none;
+    transition: border-color 0.25s, background 0.25s;
+  }
+  .field input::placeholder, .field select::placeholder, .field textarea::placeholder { color: #4A3A2A; }
+  .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--saffron); background: rgba(232,130,26,0.05); }
+  .field select option { background: #2D2118; color: #FDF5EC; }
+  .field textarea { resize: none; }
+  .form-submit { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+  .form-note { font-size: 0.75rem; color: #4A3A2A; }
+  .success-msg { display: none; flex-direction: column; gap: 1rem; padding: 2.5rem; background: rgba(232,130,26,0.1); border: 1px solid rgba(232,130,26,0.3); border-radius: 4px; text-align: center; }
+  .success-msg.show { display: flex; }
+  .success-icon { font-size: 2.5rem; }
+  .success-msg h3 { font-family: 'Cormorant Garamond', serif; color: #FDF5EC; font-size: 1.6rem; }
+  .success-msg p { color: #8A7A6A; font-size: 0.88rem; }
+
+  /* ─────────────────────────────────────────
+     FOOTER
+  ───────────────────────────────────────── */
+  footer {
+    background: #1A1208; padding: 2.5rem 0;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .footer-inner {
+    max-width: 1200px; margin: 0 auto; padding: 0 1.5rem;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem;
+  }
+  .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 700; color: #6A5A4A; }
+  .footer-logo span { color: var(--saffron); }
+  .footer-links { display: flex; gap: 2rem; flex-wrap: wrap; }
+  .footer-links a { font-size: 0.75rem; color: #4A3A2A; letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--saffron); }
+  .footer-copy { font-size: 0.75rem; color: #3A2A1A; }
+
+  /* ─────────────────────────────────────────
+     FLOATING WHATSAPP
+  ───────────────────────────────────────── */
+  .wa-btn {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 200;
+    width: 3.5rem; height: 3.5rem; border-radius: 50%;
+    background: #25D366; color: #fff; font-size: 1.5rem;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+    text-decoration: none; transition: transform 0.25s, box-shadow 0.25s;
+    animation: pulse-wa 2.5s ease-in-out infinite;
+  }
+  .wa-btn:hover { transform: scale(1.1); box-shadow: 0 6px 30px rgba(37,211,102,0.6); }
+  @keyframes pulse-wa {
+    0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.4); }
+    50% { box-shadow: 0 4px 30px rgba(37,211,102,0.7), 0 0 0 8px rgba(37,211,102,0.08); }
+  }
+
+  /* ─────────────────────────────────────────
+     MOBILE
+  ───────────────────────────────────────── */
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 3rem; padding-top: 7rem; }
+    .hero-visual { display: none; }
+    .hero-stats { gap: 1.5rem; }
+    .why-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .why-right { grid-template-columns: repeat(2, 1fr); }
+    .why-card.tall { grid-row: span 1; }
+    .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .form-row { grid-template-columns: 1fr; gap: 0; }
+    .gallery-grid { grid-template-columns: 1fr; }
+    .g-card:nth-child(1) { grid-column: span 1; grid-row: span 1; min-height: 320px; }
+    .g-card:nth-child(2), .g-card:nth-child(3) { grid-column: span 1; }
+    .g-card:nth-child(4) { grid-column: span 1; }
+    .process-grid { grid-template-columns: 1fr; }
+    .process-grid::before { display: none; }
+    .process-step { border-left: 1px solid var(--border); padding: 0 0 2rem 1.5rem; margin-left: 2.5rem; }
+    .step-circle { position: absolute; left: -2.5rem; margin-left: -2.5rem; }
+    .process-step { position: relative; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .hero-btns { flex-direction: column; align-items: flex-start; }
+  }
+  @media (max-width: 480px) {
+    .container { padding: 0 1rem; }
+    .hero-h1 { font-size: 2.8rem; }
+    .trust-inner { gap: 1.25rem; }
+    .trust-divider { display: none; }
+    .why-right { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- WHATSAPP -->
+<a href="https://wa.me/919999999999" class="wa-btn" title="Chat on WhatsApp" target="_blank" rel="noopener">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <div class="logo">Kitchen<span>Craft</span> India</div>
+    <div class="nav-links">
+      <a href="#work">Projects</a>
+      <a href="#studio">Philosophy</a>
+      <a href="#process">Process</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#testimonials">Reviews</a>
+      <a href="#contact" class="nav-cta">Get Quote</a>
+    </div>
+    <button class="hamburger" id="menuBtn" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="menuClose">✕</button>
+  <a href="#work" class="menu-link">Projects</a>
+  <a href="#studio" class="menu-link">Philosophy</a>
+  <a href="#process" class="menu-link">Process</a>
+  <a href="#pricing" class="menu-link">Pricing</a>
+  <a href="#testimonials" class="menu-link">Reviews</a>
+  <a href="#contact" class="menu-link">Get a Quote</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-pattern"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <span class="tag reveal">Bespoke Modular Kitchens — Pan India</span>
+      <h1 class="hero-h1 reveal delay-1">Your Kitchen,<br /><em>Crafted to</em><br />Perfection.</h1>
+      <p class="hero-sub reveal delay-2">From a 1BHK in Pune to a penthouse in Delhi — we design modular kitchens that reflect the way Indian families actually cook, live, and celebrate.</p>
+      <div class="hero-btns reveal delay-3">
+        <a href="#contact" class="btn-primary">Get Free Consultation →</a>
+        <a href="#work" class="btn-outline">View Projects</a>
+      </div>
+      <div class="hero-stats reveal delay-4">
+        <div>
+          <div class="stat-num">800+</div>
+          <div class="stat-label">Kitchens Delivered</div>
+        </div>
+        <div>
+          <div class="stat-num">12+</div>
+          <div class="stat-label">Cities Served</div>
+        </div>
+        <div>
+          <div class="stat-num">98%</div>
+          <div class="stat-label">Client Satisfaction</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual reveal delay-2">
+      <!-- SVG Kitchen Illustration -->
+      <svg viewBox="0 0 520 390" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;position:absolute;inset:0;" aria-label="Modern kitchen illustration">
+        <!-- Wall & floor -->
+        <rect width="520" height="390" fill="#1A1208"/>
+        <rect y="300" width="520" height="90" fill="#0F0A05" opacity="0.6"/>
+        <!-- Tile wall pattern -->
+        <g opacity="0.06">
+          <line x1="0" y1="60" x2="520" y2="60" stroke="#fff" stroke-width="0.5"/>
+          <line x1="0" y1="120" x2="520" y2="120" stroke="#fff" stroke-width="0.5"/>
+          <line x1="0" y1="180" x2="520" y2="180" stroke="#fff" stroke-width="0.5"/>
+          <line x1="0" y1="240" x2="520" y2="240" stroke="#fff" stroke-width="0.5"/>
+          <line x1="65" y1="0" x2="65" y2="300" stroke="#fff" stroke-width="0.5"/>
+          <line x1="130" y1="0" x2="130" y2="300" stroke="#fff" stroke-width="0.5"/>
+          <line x1="195" y1="0" x2="195" y2="300" stroke="#fff" stroke-width="0.5"/>
+          <line x1="260" y1="0" x2="260" y2="300" stroke="#fff" stroke-width="0.5"/>
+          <line x1="325" y1="0" x2="325" y2="300" stroke="#fff" stroke-width="0.5"/>
+          <line x1="390" y1="0" x2="390" y2="300" stroke="#fff" stroke-width="0.5"/>
+          <line x1="455" y1="0" x2="455" y2="300" stroke="#fff" stroke-width="0.5"/>
+        </g>
+        <!-- Upper cabinets -->
+        <rect x="20" y="30" width="180" height="120" rx="2" fill="#2D2118" stroke="#5C3D1E" stroke-width="1"/>
+        <rect x="210" y="30" width="130" height="120" rx="2" fill="#2D2118" stroke="#5C3D1E" stroke-width="1"/>
+        <rect x="350" y="30" width="150" height="120" rx="2" fill="#2D2118" stroke="#5C3D1E" stroke-width="1"/>
+        <!-- Cabinet handles -->
+        <rect x="100" y="92" width="20" height="3" rx="1.5" fill="#E8821A" opacity="0.8"/>
+        <rect x="265" y="92" width="20" height="3" rx="1.5" fill="#E8821A" opacity="0.8"/>
+        <rect x="415" y="92" width="20" height="3" rx="1.5" fill="#E8821A" opacity="0.8"/>
+        <!-- Window -->
+        <rect x="355" y="38" width="138" height="106" rx="1" fill="#0F172A" stroke="#5C3D1E" stroke-width="1"/>
+        <line x1="424" y1="38" x2="424" y2="144" stroke="#5C3D1E" stroke-width="1"/>
+        <line x1="355" y1="91" x2="493" y2="91" stroke="#5C3D1E" stroke-width="1"/>
+        <ellipse cx="424" cy="91" rx="90" ry="60" fill="#FCD34D" opacity="0.06"/>
+        <!-- Countertop -->
+        <rect x="0" y="225" width="520" height="14" rx="1" fill="#5C3D1E"/>
+        <rect x="0" y="223" width="520" height="4" rx="1" fill="#8B6340"/>
+        <!-- Lower cabinets -->
+        <rect x="0" y="239" width="110" height="151" fill="#2D2118" stroke="#3A2515" stroke-width="1"/>
+        <rect x="114" y="239" width="110" height="151" fill="#2D2118" stroke="#3A2515" stroke-width="1"/>
+        <rect x="228" y="239" width="110" height="151" fill="#2D2118" stroke="#3A2515" stroke-width="1"/>
+        <rect x="342" y="239" width="90" height="151" fill="#2D2118" stroke="#3A2515" stroke-width="1"/>
+        <rect x="436" y="239" width="84" height="151" fill="#2D2118" stroke="#3A2515" stroke-width="1"/>
+        <!-- Lower handles -->
+        <rect x="45" y="308" width="3" height="22" rx="1.5" fill="#E8821A" opacity="0.7"/>
+        <rect x="159" y="308" width="3" height="22" rx="1.5" fill="#E8821A" opacity="0.7"/>
+        <rect x="273" y="308" width="3" height="22" rx="1.5" fill="#E8821A" opacity="0.7"/>
+        <rect x="380" y="308" width="3" height="22" rx="1.5" fill="#E8821A" opacity="0.7"/>
+        <rect x="466" y="308" width="3" height="22" rx="1.5" fill="#E8821A" opacity="0.7"/>
+        <!-- Sink -->
+        <rect x="228" y="230" width="110" height="8" rx="1" fill="#6B6560" opacity="0.5"/>
+        <!-- Pendant lights -->
+        <line x1="160" y1="0" x2="160" y2="20" stroke="#8B6340" stroke-width="1"/>
+        <ellipse cx="160" cy="25" rx="22" ry="9" fill="#2D2118" stroke="#8B6340" stroke-width="1"/>
+        <ellipse cx="160" cy="28" rx="16" ry="5" fill="#FCD34D" opacity="0.25"/>
+        <!-- Saffron accent light bloom -->
+        <ellipse cx="160" cy="180" rx="120" ry="80" fill="#E8821A" opacity="0.04"/>
+        <!-- Stovetop glow -->
+        <ellipse cx="80" cy="232" rx="35" ry="6" fill="#E8821A" opacity="0.2"/>
+        <ellipse cx="80" cy="232" rx="18" ry="3" fill="#E8821A" opacity="0.35"/>
+        <ellipse cx="80" cy="232" rx="8" ry="1.5" fill="#FCD34D" opacity="0.5"/>
+      </svg>
+      <div class="hero-badge">
+        <div class="hero-badge-label">Starting From</div>
+        <div class="hero-badge-value">₹1.2 Lakh</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="trust-strip">
+  <div class="trust-inner">
+    <div class="trust-item"><span class="trust-icon">🏆</span> ISO 9001 Certified</div>
+    <div class="trust-divider"></div>
+    <div class="trust-item"><span class="trust-icon">🛡️</span> 10-Year Warranty</div>
+    <div class="trust-divider"></div>
+    <div class="trust-item"><span class="trust-icon">⚡</span> 45-Day Installation</div>
+    <div class="trust-divider"></div>
+    <div class="trust-item"><span class="trust-icon">📦</span> 0% EMI Available</div>
+    <div class="trust-divider"></div>
+    <div class="trust-item"><span class="trust-icon">🇮🇳</span> Made in India, For India</div>
+  </div>
+</div>
+
+<!-- PHILOSOPHY -->
+<section id="studio">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="tag">Our Design DNA</span>
+      <h2>Built around how<br /><em>India cooks.</em></h2>
+      <p>Indian kitchens are unlike any other — from the pressure cooker's whistle to the tadka sizzle, every design decision is made with your cooking style in mind.</p>
+    </div>
+    <div class="pillars">
+      <div class="pillar reveal delay-1">
+        <div class="pillar-num">01</div>
+        <div class="pillar-icon">🌿</div>
+        <h3>Sustainable Materials</h3>
+        <p>We source BWP-grade marine plywood, eco-friendly laminates, and low-VOC finishes. Your kitchen is built to last generations, not trend cycles.</p>
+      </div>
+      <div class="pillar reveal delay-2">
+        <div class="pillar-num">02</div>
+        <div class="pillar-icon">📐</div>
+        <h3>Ergonomic by Design</h3>
+        <p>Every counter height, drawer depth, and workflow zone is designed around real Indian cooking patterns — from rolling chapattis to prepping large family meals.</p>
+      </div>
+      <div class="pillar reveal delay-3">
+        <div class="pillar-num">03</div>
+        <div class="pillar-icon">✨</div>
+        <h3>Timeless Aesthetics</h3>
+        <p>We design kitchens that feel current today and refined in 15 years. No passing fads — just honest materials, clean proportions, and enduring beauty.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY INDIA SECTION -->
+<section id="why">
+  <div class="why-inner container">
+    <div class="why-left">
+      <span class="tag reveal">Built for Bharat</span>
+      <h2 class="reveal delay-1">Designed for the way<br />India lives.</h2>
+      <p class="reveal delay-2">Western kitchen concepts don't always translate. We've spent years studying Indian cooking habits, storage needs, and space challenges to build something truly local.</p>
+      <div class="why-features">
+        <div class="why-feat reveal delay-1">
+          <div class="why-feat-icon">🍳</div>
+          <div>
+            <h4>High-Heat Cooking Ready</h4>
+            <p>Surfaces and finishes rated for Indian cooking with high heat, oils, and steam exposure.</p>
+          </div>
+        </div>
+        <div class="why-feat reveal delay-2">
+          <div class="why-feat-icon">🫙</div>
+          <div>
+            <h4>Smart Masala & Dry Storage</h4>
+            <p>Dedicated, accessible zones for the vast Indian spice and dry goods collection.</p>
+          </div>
+        </div>
+        <div class="why-feat reveal delay-3">
+          <div class="why-feat-icon">🪣</div>
+          <div>
+            <h4>Water-Resistant Construction</h4>
+            <p>Every cabinet uses BWP 710 boiling waterproof plywood — essential for Indian kitchens.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="why-right reveal delay-2">
+      <div class="why-card">
+        <div class="why-card-num">800+</div>
+        <div class="why-card-label">Kitchens Built</div>
+      </div>
+      <div class="why-card">
+        <div class="why-card-num">12+</div>
+        <div class="why-card-label">Cities</div>
+      </div>
+      <div class="why-card tall" style="background: rgba(232,130,26,0.08); border-color: rgba(232,130,26,0.2);">
+        <div class="why-card-num" style="font-size:2rem; margin-bottom:0.75rem;">★★★★★</div>
+        <div style="color:#FDF5EC; font-family:'Cormorant Garamond',serif; font-size:1.1rem; font-style:italic; margin-bottom:0.5rem;">"Changed our kitchen, changed our mornings."</div>
+        <div class="why-card-label">4.9/5 avg. rating</div>
+      </div>
+      <div class="why-card">
+        <div class="why-card-num">45</div>
+        <div class="why-card-label">Day Install</div>
+      </div>
+      <div class="why-card">
+        <div class="why-card-num">10yr</div>
+        <div class="why-card-label">Warranty</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="work">
+  <div class="container">
+    <div class="gallery-header">
+      <div class="section-header reveal" style="margin-bottom:0">
+        <span class="tag">Featured Projects</span>
+        <h2>Kitchens we're<br /><em>proud of.</em></h2>
+      </div>
+      <a href="#contact" class="view-all reveal delay-2">Explore All Projects →</a>
+    </div>
+    <div class="gallery-grid">
+      <div class="g-card reveal">
+        <div class="g-bg g-bg-1">
+          <svg class="g-art" viewBox="0 0 700 500" preserveAspectRatio="xMidYMid slice">
+            <rect y="340" width="700" height="10" fill="#5C3D1E"/>
+            <rect x="0" y="350" width="110" height="150" fill="#2D2118" stroke="#5C3D1E" stroke-width="1"/>
+            <rect x="115" y="350" width="110" height="150" fill="#2D2118" stroke="#5C3D1E" stroke-width="1"/>
+            <rect x="230" y="350" width="110" height="150" fill="#2D2118" stroke="#5C3D1E" stroke-width="1"/>
+            <rect x="345" y="350" width="110" height="150" fill="#2D2118" stroke="#5C3D1E" stroke-width="1"/>
+            <rect x="460" y="350" width="110" height="150" fill="#2D2118" stroke="#5C3D1E" stroke-width="1"/>
+            <rect x="575" y="350" width="125" height="150" fill="#2D2118" stroke="#5C3D1E" stroke-width="1"/>
+            <rect x="0" y="80" width="200" height="140" fill="#2D2118" stroke="#5C3D1E" stroke-width="1"/>
+            <rect x="210" y="80" width="200" height="140" fill="#2D2118" stroke="#5C3D1E" stroke-width="1"/>
+            <rect x="420" y="80" width="280" height="140" fill="#0F172A" stroke="#5C3D1E" stroke-width="1"/>
+            <line x1="560" y1="80" x2="560" y2="220" stroke="#5C3D1E" stroke-width="1"/>
+            <line x1="420" y1="150" x2="700" y2="150" stroke="#5C3D1E" stroke-width="1"/>
+            <ellipse cx="560" cy="150" rx="160" ry="100" fill="#FCD34D" opacity="0.12"/>
+            <line x1="100" y1="0" x2="100" y2="80" stroke="#8B6340" stroke-width="1"/>
+            <ellipse cx="100" cy="88" rx="30" ry="12" fill="#2D2118" stroke="#8B6340" stroke-width="1"/>
+            <ellipse cx="100" cy="92" rx="20" ry="7" fill="#E8821A" opacity="0.3"/>
+            <line x1="310" y1="0" x2="310" y2="80" stroke="#8B6340" stroke-width="1"/>
+            <ellipse cx="310" cy="88" rx="30" ry="12" fill="#2D2118" stroke="#8B6340" stroke-width="1"/>
+            <ellipse cx="310" cy="92" rx="20" ry="7" fill="#E8821A" opacity="0.3"/>
+          </svg>
+        </div>
+        <div class="g-overlay"></div>
+        <div class="g-arrow">↗</div>
+        <div class="g-label">
+          <div class="g-tag">Mumbai · 3BHK</div>
+          <div class="g-title">Minimalist Teak</div>
+          <div class="g-desc">Warm teak wood fronts, handleless profiles, and a stone grey countertop. Designed for a Bandra family of four.</div>
+        </div>
+      </div>
+      <div class="g-card reveal delay-1">
+        <div class="g-bg g-bg-2">
+          <svg class="g-art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+            <rect y="200" width="400" height="8" fill="#78716c"/>
+            <rect x="0" y="208" width="90" height="92" fill="#1c1917" stroke="#44403c" stroke-width="1"/>
+            <rect x="95" y="208" width="90" height="92" fill="#1c1917" stroke="#44403c" stroke-width="1"/>
+            <rect x="190" y="208" width="90" height="92" fill="#1c1917" stroke="#44403c" stroke-width="1"/>
+            <rect x="285" y="208" width="115" height="92" fill="#1c1917" stroke="#44403c" stroke-width="1"/>
+            <rect x="0" y="40" width="180" height="110" fill="#1c1917" stroke="#44403c" stroke-width="1"/>
+            <rect x="185" y="40" width="215" height="110" fill="#0F172A" stroke="#44403c" stroke-width="1"/>
+            <line x1="292" y1="40" x2="292" y2="150" stroke="#44403c" stroke-width="1"/>
+            <ellipse cx="292" cy="95" rx="110" ry="70" fill="#E8821A" opacity="0.08"/>
+          </svg>
+        </div>
+        <div class="g-overlay"></div>
+        <div class="g-arrow">↗</div>
+        <div class="g-label">
+          <div class="g-tag">Delhi · Penthouse</div>
+          <div class="g-title">Industrial Noir</div>
+          <div class="g-desc">Matte black, concrete grey, and brushed steel for a South Delhi high-rise.</div>
+        </div>
+      </div>
+      <div class="g-card reveal delay-2">
+        <div class="g-bg g-bg-3" style="background: linear-gradient(135deg,#C8A87A,#D6C4A8);">
+          <svg class="g-art" viewBox="0 0 400 300" style="opacity:0.2" preserveAspectRatio="xMidYMid slice">
+            <rect y="210" width="400" height="8" fill="#5C3D1E"/>
+            <rect x="0" y="218" width="90" height="82" fill="#8B6340" stroke="#5C3D1E" stroke-width="1"/>
+            <rect x="95" y="218" width="90" height="82" fill="#8B6340" stroke="#5C3D1E" stroke-width="1"/>
+            <rect x="190" y="218" width="90" height="82" fill="#8B6340" stroke="#5C3D1E" stroke-width="1"/>
+            <rect x="285" y="218" width="115" height="82" fill="#8B6340" stroke="#5C3D1E" stroke-width="1"/>
+            <rect x="0" y="60" width="400" height="110" fill="#8B6340" stroke="#5C3D1E" stroke-width="1"/>
+            <line x1="200" y1="60" x2="200" y2="170" stroke="#5C3D1E" stroke-width="1"/>
+          </svg>
+        </div>
+        <div class="g-overlay" style="background: linear-gradient(to top, rgba(92,61,30,0.8), rgba(92,61,30,0.1) 60%, transparent)"></div>
+        <div class="g-arrow" style="color:rgba(92,61,30,0.5)">↗</div>
+        <div class="g-label">
+          <div class="g-tag">Bangalore · Villa</div>
+          <div class="g-title">Warm Oak & Ivory</div>
+          <div class="g-desc">Natural oak-finish laminate with ivory stone tops for a Whitefield bungalow.</div>
+        </div>
+      </div>
+      <div class="g-card reveal delay-1">
+        <div class="g-bg g-bg-4">
+          <svg class="g-art" viewBox="0 0 1000 260" preserveAspectRatio="xMidYMid slice">
+            <rect y="180" width="1000" height="10" fill="#78716c" opacity="0.3"/>
+            <rect x="0" y="190" width="120" height="70" fill="#0F172A" stroke="#1e293b" stroke-width="1"/>
+            <rect x="125" y="190" width="120" height="70" fill="#0F172A" stroke="#1e293b" stroke-width="1"/>
+            <rect x="250" y="190" width="120" height="70" fill="#0F172A" stroke="#1e293b" stroke-width="1"/>
+            <rect x="375" y="190" width="120" height="70" fill="#0F172A" stroke="#1e293b" stroke-width="1"/>
+            <rect x="500" y="190" width="120" height="70" fill="#0F172A" stroke="#1e293b" stroke-width="1"/>
+            <rect x="625" y="190" width="120" height="70" fill="#0F172A" stroke="#1e293b" stroke-width="1"/>
+            <rect x="750" y="190" width="120" height="70" fill="#0F172A" stroke="#1e293b" stroke-width="1"/>
+            <rect x="875" y="190" width="125" height="70" fill="#0F172A" stroke="#1e293b" stroke-width="1"/>
+            <rect x="0" y="30" width="450" height="120" fill="#0F172A" stroke="#1e293b" stroke-width="1"/>
+            <line x1="225" y1="30" x2="225" y2="150" stroke="#1e293b" stroke-width="1"/>
+            <rect x="460" y="30" width="540" height="120" fill="#0c1525" stroke="#1e293b" stroke-width="1"/>
+            <line x1="730" y1="30" x2="730" y2="150" stroke="#1e293b" stroke-width="1"/>
+            <line x1="460" y1="90" x2="1000" y2="90" stroke="#1e293b" stroke-width="1"/>
+            <ellipse cx="730" cy="90" rx="250" ry="80" fill="#3B82F6" opacity="0.06"/>
+          </svg>
+        </div>
+        <div class="g-overlay"></div>
+        <div class="g-arrow">↗</div>
+        <div class="g-label">
+          <div class="g-tag">Hyderabad · Open Plan</div>
+          <div class="g-title">Contemporary Navy</div>
+          <div class="g-desc">Deep navy-lacquered cabinets with integrated appliances and an 8-ft island for a Jubilee Hills residence — our largest commission to date.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="tag">How It Works</span>
+      <h2>From inquiry to<br /><em>installation in 45 days.</em></h2>
+      <p>A clear, transparent process — no surprises, no delays. Here's exactly what happens when you choose KitchenCraft India.</p>
+    </div>
+    <div class="process-grid">
+      <div class="process-step reveal delay-1">
+        <div class="step-circle">01</div>
+        <div class="step-num-label">Step One</div>
+        <h3>Free Consultation</h3>
+        <p>A 30-minute call or home visit to understand your space, budget, and vision. Completely free, no obligation.</p>
+      </div>
+      <div class="process-step reveal delay-2">
+        <div class="step-circle">02</div>
+        <div class="step-num-label">Step Two</div>
+        <h3>Site Measurement</h3>
+        <p>Our team visits your home, takes precise measurements, and photographs every corner to map opportunities.</p>
+      </div>
+      <div class="process-step reveal delay-3">
+        <div class="step-circle">03</div>
+        <div class="step-num-label">Step Three</div>
+        <h3>3D Design & Quote</h3>
+        <p>We present a photorealistic 3D render of your kitchen with a clear, itemised quote within 5 working days.</p>
+      </div>
+      <div class="process-step reveal delay-4">
+        <div class="step-circle">04</div>
+        <div class="step-num-label">Step Four</div>
+        <h3>Production</h3>
+        <p>Approved designs go to our factory. Every module is precision-cut, assembled, and quality-checked.</p>
+      </div>
+      <div class="process-step reveal" style="transition-delay:0.5s">
+        <div class="step-circle">05</div>
+        <div class="step-num-label">Step Five</div>
+        <h3>Installation & Handover</h3>
+        <p>Our own team installs in 3–5 days. A final walkthrough ensures everything is perfect before handover.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="container">
+    <div class="section-header reveal" style="text-align:center; align-items:center; display:flex; flex-direction:column;">
+      <span class="tag">Client Stories</span>
+      <h2 style="color:var(--teak)">What our clients<br /><em>are saying.</em></h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testi-card reveal delay-1">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"We were worried about the mess and timeline, but the team was incredibly professional. Our kitchen was done in exactly 42 days and it's absolutely stunning."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">PK</div>
+          <div>
+            <div class="testi-name">Priya & Karan Mehta</div>
+            <div class="testi-city">Bandra West, Mumbai</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal delay-2">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"The 3D design presentation blew us away. What we saw on screen is exactly what we got. The masala drawers and chimney integration were especially thoughtful."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">RS</div>
+          <div>
+            <div class="testi-name">Rajesh & Sunita Agarwal</div>
+            <div class="testi-city">Indiranagar, Bangalore</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal delay-3">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"Best investment we made in our new flat. The team understood exactly what we needed — Indian-style cooking but a modern look. Exceptional quality."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">AV</div>
+          <div>
+            <div class="testi-name">Ananya Venkatesh</div>
+            <div class="testi-city">Jubilee Hills, Hyderabad</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="container">
+    <div class="section-header reveal" style="text-align:center; align-items:center; display:flex; flex-direction:column;">
+      <span class="tag">Transparent Pricing</span>
+      <h2>Honest prices,<br /><em>no hidden costs.</em></h2>
+      <p>Every package includes design, materials, and professional installation. What you see is what you pay.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="pricing-card reveal delay-1">
+        <div class="pricing-tier">Essential</div>
+        <div class="pricing-name">Smart Starter</div>
+        <div class="pricing-price">₹1.2L <span>onwards</span></div>
+        <div class="pricing-divider"></div>
+        <ul class="pricing-features">
+          <li>Upto 10 linear feet</li>
+          <li>BWP 710 Marine Plywood</li>
+          <li>3 laminate finish options</li>
+          <li>Soft-close hinges & channels</li>
+          <li>3D design included</li>
+          <li>5-Year warranty</li>
+        </ul>
+        <button class="pricing-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get Quote</button>
+      </div>
+      <div class="pricing-card featured reveal delay-2">
+        <div class="pricing-badge">Most Popular</div>
+        <div class="pricing-tier">Premium</div>
+        <div class="pricing-name">Family Chef</div>
+        <div class="pricing-price">₹2.8L <span>onwards</span></div>
+        <div class="pricing-divider"></div>
+        <ul class="pricing-features">
+          <li>Upto 20 linear feet</li>
+          <li>European hardware (Hettich/Blum)</li>
+          <li>Full laminate + acrylic options</li>
+          <li>Quartz or granite countertop</li>
+          <li>Dedicated masala & dry storage zones</li>
+          <li>Integrated appliance panel</li>
+          <li>10-Year warranty</li>
+        </ul>
+        <button class="pricing-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get Quote</button>
+      </div>
+      <div class="pricing-card reveal delay-3">
+        <div class="pricing-tier">Luxury</div>
+        <div class="pricing-name">Signature</div>
+        <div class="pricing-price">₹6L <span>onwards</span></div>
+        <div class="pricing-divider"></div>
+        <ul class="pricing-features">
+          <li>Unlimited linear feet</li>
+          <li>Handleless aluminium profiles</li>
+          <li>Italian lacquer finishes</li>
+          <li>Calacatta marble countertop</li>
+          <li>Smart storage systems</li>
+          <li>Dedicated interior designer</li>
+          <li>Lifetime support</li>
+        </ul>
+        <button class="pricing-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get Quote</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-inner">
+      <div class="contact-left">
+        <span class="tag reveal">Get In Touch</span>
+        <h2 class="reveal delay-1">Ready to transform<br /><em>your kitchen?</em></h2>
+        <p class="reveal delay-2">Tell us about your space and we'll be in touch within 24 hours with a personalised plan. No pressure, no pushy sales — just honest advice.</p>
+        <div class="contact-info reveal delay-3">
+          <div class="contact-info-item">
+            <div class="contact-info-icon">📞</div>
+            <div class="contact-info-text">+91 98765 43210</div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">✉️</div>
+            <div class="contact-info-text">hello@kitchencraftindia.com</div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">🏢</div>
+            <div class="contact-info-text">Experience centres in Mumbai · Delhi · Bangalore · Hyderabad · Pune</div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">⏰</div>
+            <div class="contact-info-text">Mon–Sat: 9 AM – 7 PM &nbsp;|&nbsp; Sunday: 10 AM – 5 PM</div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal delay-2">
+        <form class="contact-form" id="contactForm">
+          <div class="form-row">
+            <div class="field">
+              <label>Your Name*</label>
+              <input type="text" placeholder="Rohit Sharma" required />
+            </div>
+            <div class="field">
+              <label>Phone Number*</label>
+              <input type="tel" placeholder="+91 98765 43210" required />
+            </div>
+          </div>
+          <div class="field">
+            <label>Email Address</label>
+            <input type="email" placeholder="rohit@example.com" />
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label>City*</label>
+              <select required>
+                <option value="" disabled selected>Select City</option>
+                <option>Mumbai</option>
+                <option>Delhi / NCR</option>
+                <option>Bangalore</option>
+                <option>Hyderabad</option>
+                <option>Pune</option>
+                <option>Chennai</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Budget Range</label>
+              <select>
+                <option value="" disabled selected>Select Budget</option>
+                <option>₹1–2 Lakh</option>
+                <option>₹2–4 Lakh</option>
+                <option>₹4–8 Lakh</option>
+                <option>₹8 Lakh+</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label>Tell Us About Your Kitchen</label>
+            <textarea rows="4" placeholder="New flat, 10x12 ft kitchen, looking for an L-shaped layout with lots of storage..."></textarea>
+          </div>
+          <div class="form-submit">
+            <p class="form-note">🔒 Your information is 100% private and secure.</p>
+            <button type="submit" class="btn-primary">Send Enquiry →</button>
+          </div>
+        </form>
+        <div class="success-msg" id="successMsg">
+          <div class="success-icon">🎉</div>
+          <h3>Enquiry Received!</h3>
+          <p>Our design consultant will call you within 24 hours to discuss your dream kitchen.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Kitchen<span>Craft</span> India</div>
+    <div class="footer-links">
+      <a href="#work">Projects</a>
+      <a href="#process">Process</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="footer-copy">© 2026 KitchenCraft India. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Mobile menu
+  const menuBtn = document.getElementById('menuBtn');
+  const menuClose = document.getElementById('menuClose');
+  const mobileMenu = document.getElementById('mobileMenu');
+  menuBtn.addEventListener('click', () => mobileMenu.classList.add('open'));
+  menuClose.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  document.querySelectorAll('.menu-link').forEach(link => {
+    link.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal, .reveal-left');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+  revealEls.forEach(el => observer.observe(el));
+
+  // Form submit
+  const form = document.getElementById('contactForm');
+  const successMsg = document.getElementById('successMsg');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    form.style.display = 'none';
+    successMsg.classList.add('show');
+  });
+</script>
+</body>
+</html>
